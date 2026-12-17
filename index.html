@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12082e">
+<meta name="description" content="Rumo ao Milhão: Quiz — 15 perguntas, 4 ajudas e um prêmio virtual de R$ 1.000.000.">
+<meta property="og:title" content="Rumo ao Milhão: Quiz">
+<meta property="og:description" content="Responda 15 perguntas, use as ajudas na hora certa e conquiste o milhão virtual!">
+<meta property="og:type" content="website">
+<title>Rumo ao Milhão: Quiz</title>
+<style>
+:root{--bg:#0d0624;--panel:rgba(24,13,61,.88);--panel2:rgba(43,25,101,.9);--gold:#ffd84d;--gold2:#ff9f1c;--text:#fff;--muted:#cfc7ff;--blue:#3157ff;--green:#19c37d;--red:#ef476f;--line:rgba(255,216,77,.45)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(circle at 50% -10%,#5b2ee5 0,#24105f 34%,var(--bg) 72%)}
+body{min-height:100dvh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 20%,rgba(255,216,77,.18),transparent 22%),radial-gradient(circle at 85% 15%,rgba(49,87,255,.28),transparent 26%),repeating-linear-gradient(115deg,transparent 0 90px,rgba(255,255,255,.025) 91px 92px)}
+button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed;opacity:.42}
+.app{position:relative;width:min(1060px,100%);margin:0 auto;padding:14px 14px 28px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em}.brand-badge{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#fff3a6,var(--gold2));color:#351b00;box-shadow:0 0 24px rgba(255,216,77,.45);font-size:22px}
+.icon-btn{min-width:46px;height:46px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font-size:20px}
+.screen{display:none}.screen.active{display:block;animation:fade .28s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:26px 16px 20px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(160deg,rgba(71,38,158,.92),rgba(18,8,46,.94));box-shadow:0 24px 70px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.16)}
+.kicker{color:var(--gold);font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+h1{margin:8px 0 6px;font-size:clamp(40px,10vw,76px);line-height:.95;text-transform:uppercase;text-shadow:0 4px 0 #5b2ee5,0 10px 30px rgba(0,0,0,.45)}h1 span{color:var(--gold)}
+.subtitle{max-width:680px;margin:12px auto;color:var(--muted);font-size:17px;line-height:1.5}
+.prize-hero{display:inline-block;margin:14px 0;padding:12px 20px;border:1px solid var(--gold);border-radius:999px;background:rgba(255,216,77,.12);color:var(--gold);font-size:clamp(24px,6vw,40px);font-weight:950;box-shadow:0 0 32px rgba(255,216,77,.22)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.rule{padding:14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--muted);line-height:1.4}.rule b{display:block;color:#fff;font-size:20px;margin-bottom:4px}
+.primary,.secondary,.danger{border:0;border-radius:16px;padding:16px 22px;font-weight:900;font-size:18px;min-height:56px}
+.primary{background:linear-gradient(180deg,#ffe873,var(--gold2));color:#2b1700;box-shadow:0 10px 28px rgba(255,159,28,.32)}.secondary{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}.danger{background:rgba(239,71,111,.16);color:#ffd6df;border:1px solid rgba(239,71,111,.55)}
+.record{margin-top:14px;color:var(--muted)}.record b{color:var(--gold)}
+.game-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-bottom:10px}.stat{padding:10px 12px;border-radius:16px;background:var(--panel);border:1px solid rgba(255,255,255,.13)}.stat small{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.stat strong{font-size:19px}.stat.right{text-align:right}
+.timer-wrap{text-align:center}.timer{width:72px;height:72px;margin:auto;display:grid;place-items:center;border-radius:50%;border:4px solid var(--gold);background:rgba(0,0,0,.28);font-size:28px;font-weight:950;box-shadow:0 0 22px rgba(255,216,77,.25)}.timer.low{border-color:var(--red);color:#ffb3c2;animation:pulse .55s infinite alternate}@keyframes pulse{to{transform:scale(1.07)}}
+.timer-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;margin:8px 0 12px}.timer-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--green),var(--gold),var(--gold2));transition:width .1s linear}
+.ladder{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 12px;scrollbar-width:thin}.rung{flex:0 0 auto;min-width:76px;padding:8px 7px;text-align:center;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--muted);font-size:12px}.rung b{display:block;color:#fff;font-size:13px}.rung.safe{border-color:rgba(25,195,125,.65)}.rung.done{background:rgba(25,195,125,.22);color:#c9ffe8}.rung.current{background:linear-gradient(180deg,#ffe873,var(--gold2));color:#331d00;border-color:#fff;box-shadow:0 0 20px rgba(255,216,77,.42);transform:translateY(-2px)}.rung.current b{color:#331d00}
+.lifelines{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.lifeline{min-height:64px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(91,46,229,.85),rgba(24,13,61,.92));color:#fff;font-weight:850;padding:8px 4px}.lifeline span{display:block;font-size:21px}.lifeline small{color:var(--muted);font-size:11px}.lifeline.used{filter:grayscale(1)}
+.question-card{padding:22px 18px;border-radius:24px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.34);text-align:center}
+.meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px}.meta span{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.question{margin:16px 0 4px;font-size:clamp(23px,5.6vw,36px);line-height:1.25;font-weight:900}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}.answer{display:flex;align-items:center;gap:12px;text-align:left;min-height:72px;padding:13px 15px;border-radius:18px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(145deg,rgba(49,87,255,.42),rgba(24,13,61,.94));color:#fff;font-size:17px;font-weight:750;line-height:1.3;transition:transform .15s,background .15s,border-color .15s}.answer:active{transform:scale(.985)}.letter{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:rgba(255,216,77,.16);border:1px solid var(--gold);color:var(--gold);font-weight:950}.answer.selected{border-color:var(--gold);background:linear-gradient(145deg,rgba(255,159,28,.55),rgba(91,46,229,.9))}.answer.correct{background:linear-gradient(145deg,#25d98c,#087f5b);border-color:#b8ffd9}.answer.wrong{background:linear-gradient(145deg,#ff5d7e,#a4133c);border-color:#ffc2d1}.answer.eliminated{opacity:.25;text-decoration:line-through}
+.help-panel{display:none;margin-top:12px;padding:16px;border-radius:18px;background:rgba(255,216,77,.1);border:1px solid var(--line);line-height:1.5}.help-panel.show{display:block}.audience-row{display:grid;grid-template-columns:34px 1fr 52px;gap:9px;align-items:center;margin:8px 0}.bar{height:14px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--gold))}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}.note{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+.result{text-align:center;padding:28px 18px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(160deg,rgba(71,38,158,.92),rgba(18,8,46,.95));box-shadow:0 24px 70px rgba(0,0,0,.42)}.trophy{font-size:72px}.result h2{font-size:clamp(32px,8vw,54px);margin:8px 0}.final-prize{font-size:clamp(34px,9vw,64px);font-weight:950;color:var(--gold);margin:12px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stats div{padding:14px;border-radius:16px;background:rgba(255,255,255,.07)}.stats b{display:block;font-size:24px}.stats span{color:var(--muted);font-size:13px}
+.modal{position:fixed;inset:0;display:none;place-items:center;padding:18px;background:rgba(5,2,18,.76);backdrop-filter:blur(5px);z-index:20}.modal.show{display:grid}.modal-card{width:min(460px,100%);padding:24px;border-radius:24px;text-align:center;background:linear-gradient(160deg,#3a1b83,#160a38);border:1px solid var(--gold);box-shadow:0 24px 70px rgba(0,0,0,.55)}.modal-card h2{margin:0 0 10px}.modal-card p{color:var(--muted);line-height:1.5}
+@media(max-width:640px){.app{padding:10px 10px 24px}.rules{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.answer{min-height:64px}.lifelines{gap:6px}.lifeline{min-height:60px;font-size:13px}.game-head{grid-template-columns:1fr auto 1fr}.stat strong{font-size:16px}.timer{width:62px;height:62px;font-size:24px}.stats{grid-template-columns:1fr 1fr 1fr;gap:6px}.stats div{padding:10px 4px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="topbar">
+    <div class="brand"><div class="brand-badge">★</div><div>Rumo ao Milhão<br><small style="color:var(--muted)">QUIZ</small></div></div>
+    <button id="soundBtn" class="icon-btn" aria-label="Ligar ou desligar som">🔊</button>
+  </div>
+
+  <section id="homeScreen" class="screen active">
+    <div class="hero">
+      <div class="kicker">15 perguntas • 4 ajudas • 1 grande prêmio virtual</div>
+      <h1>Quem sabe,<br><span>ganha!</span></h1>
+      <p class="subtitle">Suba a escada de prêmios respondendo perguntas de conhecimentos gerais. Você pode parar e levar o prêmio acumulado ou arriscar até o milhão.</p>
+      <div class="prize-hero">R$ 1.000.000</div>
+      <div class="rules">
+        <div class="rule"><b>⏱️ 30 segundos</b>Para responder cada pergunta.</div>
+        <div class="rule"><b>🛟 2 patamares</b>Nas perguntas 5 e 10, seu prêmio fica protegido.</div>
+        <div class="rule"><b>🎁 Prêmio virtual</b>É só diversão: nenhum dinheiro real é pago.</div>
+      </div>
+      <button id="startBtn" class="primary">▶ Começar o jogo</button>
+      <div id="recordHome" class="record"></div>
+    </div>
+  </section>
+
+  <section id="gameScreen" class="screen">
+    <div class="game-head">
+      <div class="stat"><small>Pergunta</small><strong id="questionNumber">1 de 15</strong></div>
+      <div class="timer-wrap"><div id="timer" class="timer">30</div></div>
+      <div class="stat right"><small>Valendo</small><strong id="currentPrize">R$ 1.000</strong></div>
+    </div>
+    <div class="timer-bar"><div id="timerFill" class="timer-fill"></div></div>
+    <div id="ladder" class="ladder" aria-label="Escada de prêmios"></div>
+    <div class="lifelines">
+      <button id="fiftyBtn" class="lifeline"><span>50:50</span><small>eliminar duas</small></button>
+      <button id="audienceBtn" class="lifeline"><span>🎓</span><small>universitários</small></button>
+      <button id="friendBtn" class="lifeline"><span>📞</span><small>ligar p/ amigo</small></button>
+      <button id="swapBtn" class="lifeline"><span>🔄</span><small>trocar pergunta</small></button>
+    </div>
+    <div class="question-card">
+      <div class="meta"><span id="category">Categoria</span><span id="difficulty">Nível</span><span id="accumulated">Acumulado: R$ 0</span></div>
+      <div id="question" class="question"></div>
+    </div>
+    <div id="answers" class="answers"></div>
+    <div id="helpPanel" class="help-panel"></div>
+    <div class="actions">
+      <button id="stopBtn" class="danger">Parar e levar o prêmio</button>
+    </div>
+    <p class="note">Patamares de segurança nas perguntas 5 e 10. Prêmio totalmente virtual.</p>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="result">
+      <div id="resultEmoji" class="trophy">🏆</div>
+      <h2 id="resultTitle">Fim de jogo!</h2>
+      <p id="resultText" class="subtitle"></p>
+      <div class="final-prize" id="finalPrize">R$ 0</div>
+      <div class="stats">
+        <div><b id="statCorrect">0</b><span>acertos</span></div>
+        <div><b id="statQuestion">0</b><span>pergunta alcançada</span></div>
+        <div><b id="statLifelines">0</b><span>ajudas usadas</span></div>
+      </div>
+      <div class="actions">
+        <button id="againBtn" class="primary">Jogar de novo</button>
+        <button id="shareBtn" class="secondary">Compartilhar resultado</button>
+        <button id="homeBtn" class="secondary">Início</button>
+      </div>
+      <div id="recordResult" class="record"></div>
+    </div>
+  </section>
+</main>
+
+<div id="confirmModal" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h2>Você tem certeza?</h2>
+    <p id="confirmText"></p>
+    <div class="actions">
+      <button id="confirmYes" class="primary">Sim, confirmar</button>
+      <button id="confirmNo" class="secondary">Voltar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const PRIZES=[1000,2000,3000,4000,5000,10000,20000,30000,40000,50000,100000,200000,300000,500000,1000000];
+const LETTERS=["A","B","C","D"];
+const Q=(d,c,t,o,a)=>({d,c,t,o,a});
+const QUESTIONS=[
+Q(1,"Brasil","Qual é a capital do Brasil?",["Rio de Janeiro","Brasília","Salvador","Belo Horizonte"],1),
+Q(1,"Brasil","Qual é a moeda oficial do Brasil?",["Real","Peso","Euro","Dólar"],0),
+Q(1,"Geografia","Qual é o maior estado brasileiro em área?",["Pará","Mato Grosso","Amazonas","Bahia"],2),
+Q(1,"Brasil","Em qual cidade fica o Cristo Redentor?",["São Paulo","Rio de Janeiro","Salvador","Curitiba"],1),
+Q(1,"História","Em que ano os portugueses chegaram ao Brasil?",["1400","1500","1600","1700"],1),
+Q(1,"História","Em que ano foi proclamada a Independência do Brasil?",["1808","1822","1889","1930"],1),
+Q(1,"Natureza","Qual rio corta a Floresta Amazônica e está entre os maiores do mundo?",["São Francisco","Paraná","Amazonas","Tocantins"],2),
+Q(1,"Geografia","Qual é a capital da Bahia?",["Recife","Fortaleza","Salvador","Natal"],2),
+Q(1,"Brasil","Qual destas cores não aparece na bandeira do Brasil?",["Verde","Amarelo","Azul","Vermelho"],3),
+Q(1,"Cultura","As festas juninas acontecem principalmente em qual mês?",["Maio","Junho","Julho","Agosto"],1),
+Q(1,"Ciência","A fórmula química H₂O representa qual substância?",["Água","Oxigênio","Sal","Gás carbônico"],0),
+Q(1,"Ciência","Qual planeta é conhecido como planeta vermelho?",["Terra","Vênus","Marte","Júpiter"],2),
+Q(1,"Ciência","O Sol é uma...",["planeta","estrela","cometa","lua"],1),
+Q(1,"Ciência","A Lua é o satélite natural de qual planeta?",["Terra","Marte","Saturno","Mercúrio"],0),
+Q(1,"Ciência","O gelo é água em qual estado físico?",["Líquido","Gasoso","Sólido","Plasma"],2),
+Q(1,"Natureza","Como se chama o processo pelo qual as plantas produzem alimento usando luz?",["Respiração","Fotossíntese","Digestão","Fermentação"],1),
+Q(1,"Conhecimentos gerais","Quantos dias tem uma semana?",["5","6","8","7"],3),
+Q(1,"Conhecimentos gerais","Quantos meses tem um ano?",["12","10","11","13"],0),
+Q(1,"Conhecimentos gerais","Quantas horas tem um dia?",["12","24","36","48"],1),
+Q(1,"Matemática","Quantos lados tem um triângulo?",["2","4","3","5"],2),
+Q(1,"Esporte","Quantos jogadores de cada time entram em campo no futebol?",["9","10","12","11"],3),
+Q(1,"Esporte","De quantos em quantos anos acontecem os Jogos Olímpicos de verão?",["4","2","3","5"],0),
+Q(1,"Geografia","Qual é a capital da França?",["Londres","Paris","Roma","Madri"],1),
+Q(1,"Geografia","Qual é o maior oceano do planeta?",["Atlântico","Índico","Pacífico","Ártico"],2),
+Q(1,"Geografia","O Brasil fica em qual continente?",["América do Sul","África","Europa","Oceania"],0),
+Q(1,"Geografia","O deserto do Saara fica em qual continente?",["Ásia","África","Europa","Oceania"],1),
+Q(1,"Natureza","Qual é o maior animal terrestre do mundo?",["Girafa","Hipopótamo","Elefante africano","Rinoceronte"],2),
+Q(1,"Natureza","Qual destas aves não voa?",["Águia","Coruja","Andorinha","Pinguim"],3),
+Q(1,"Natureza","Os peixes respiram principalmente por meio de...",["brânquias","pulmões","penas","antenas"],0),
+Q(1,"Natureza","O que as abelhas produzem?",["Leite","Mel","Seda","Lã"],1),
+Q(1,"Música","O piano é tocado principalmente usando...",["arco","sopro","teclas","baquetas"],2),
+Q(1,"Arte","Quem pintou a Mona Lisa?",["Michelangelo","Leonardo da Vinci","Pablo Picasso","Vincent van Gogh"],1),
+Q(1,"Literatura","Quem escreveu Dom Casmurro?",["Machado de Assis","José de Alencar","Clarice Lispector","Jorge Amado"],0),
+Q(1,"Cinema","No filme Procurando Nemo, Nemo é um...",["tubarão","polvo","peixe-palhaço","cavalo-marinho"],2),
+Q(1,"Tecnologia","A sigla WWW, da internet, significa...",["World Wide Web","Web World Window","Wide World Wireless","World Web Work"],0),
+Q(1,"Tecnologia","Uma tela touchscreen é uma tela...",["sensível ao toque","à prova d'água","sem cores","de papel"],0),
+Q(1,"Tecnologia","Em um computador, a CPU é o...",["monitor","teclado","processador","impressora"],2),
+Q(1,"Tecnologia","Qual símbolo é usado nas hashtags das redes sociais?",["@","%","&","#"],3),
+Q(1,"Ciência","Em qual planeta nós vivemos?",["Marte","Terra","Vênus","Saturno"],1),
+Q(1,"Ciência","Qual gás do ar é essencial para a nossa respiração?",["Oxigênio","Hélio","Nitrogênio puro","Hidrogênio"],0),
+Q(1,"Ciência","Qual órgão bombeia o sangue pelo corpo?",["Pulmão","Fígado","Coração","Rim"],2),
+Q(1,"Ciência","O conjunto de ossos do corpo humano forma o...",["sistema nervoso","esqueleto","sistema digestivo","tecido muscular"],1),
+Q(1,"Saúde","A exposição moderada ao sol ajuda o corpo a produzir qual vitamina?",["A","B","C","D"],3),
+Q(1,"Ciência","Ao nível do mar, a água ferve a aproximadamente...",["50 °C","100 °C","150 °C","200 °C"],1),
+Q(1,"Ciência","Qual força mantém nossos pés no chão?",["Gravidade","Eletricidade","Fricção","Inércia"],0),
+Q(1,"Natureza","Quantas cores costumam ser citadas no arco-íris?",["5","6","7","8"],2),
+Q(1,"Geografia","Qual é a capital da Argentina?",["Santiago","Buenos Aires","Lima","Bogotá"],1),
+Q(1,"Cultura","Qual é o idioma oficial da Espanha?",["Espanhol","Português","Francês","Italiano"],0),
+Q(1,"Natureza","Qual é o maior mamífero do mundo?",["Elefante africano","Girafa","Tubarão-baleia","Baleia-azul"],3),
+Q(1,"Esporte","Em qual esporte os jogadores usam raquete e rede baixa sobre a quadra?",["Futebol","Basquete","Tênis","Natação"],2),
+Q(2,"Geografia","Qual é a capital da Austrália?",["Sydney","Melbourne","Canberra","Perth"],2),
+Q(2,"Literatura","Quem escreveu Grande Sertão: Veredas?",["Guimarães Rosa","Graciliano Ramos","Érico Veríssimo","Monteiro Lobato"],0),
+Q(2,"Ciência","Na tabela periódica, o símbolo Au representa qual elemento?",["Prata","Ouro","Cobre","Alumínio"],1),
+Q(2,"Ciência","A velocidade da luz no vácuo é de aproximadamente...",["300 km/s","3.000 km/s","30.000 km/s","300.000 km/s"],3),
+Q(2,"Geografia","Qual país tem a maior população do mundo atualmente?",["China","Índia","Estados Unidos","Indonésia"],1),
+Q(2,"Geografia","O rio Nilo atravessa qual país africano famoso por suas pirâmides?",["Marrocos","Nigéria","Egito","Quênia"],2),
+Q(2,"História","Em que ano terminou a Segunda Guerra Mundial?",["1918","1939","1945","1953"],2),
+Q(2,"História","Quem foi o primeiro ser humano a pisar na Lua?",["Yuri Gagarin","Neil Armstrong","Buzz Aldrin","Michael Collins"],1),
+Q(2,"Ciência","A sigla DNA corresponde a...",["ácido desoxirribonucleico","ácido dinucleico ativo","molécula de nitrogênio animal","proteína de defesa natural"],0),
+Q(2,"Saúde","Qual órgão produz a insulina no corpo humano?",["Fígado","Baço","Pâncreas","Vesícula"],2),
+Q(2,"Geografia","Qual é a capital do Canadá?",["Toronto","Vancouver","Ottawa","Montreal"],2),
+Q(2,"Geografia","Qual é a moeda oficial do Japão?",["Won","Yuan","Iene","Ringgit"],2),
+Q(2,"Geografia","O Monte Everest fica em qual cordilheira?",["Andes","Alpes","Himalaia","Atlas"],2),
+Q(2,"Tecnologia","Quem patenteou um dos primeiros telefones práticos, em 1876?",["Thomas Edison","Alexander Graham Bell","Nikola Tesla","Guglielmo Marconi"],1),
+Q(2,"Arte","Quem pintou A Noite Estrelada?",["Claude Monet","Pablo Picasso","Vincent van Gogh","Salvador Dalí"],2),
+Q(2,"Música","Quem compôs a Nona Sinfonia, que contém a Ode à Alegria?",["Mozart","Beethoven","Bach","Chopin"],1),
+Q(2,"Esporte","Quantas Copas do Mundo de futebol o Brasil já venceu?",["3","4","5","6"],2),
+Q(2,"Esporte","Quantas Copas do Mundo Pelé venceu como jogador?",["1","2","3","4"],2),
+Q(2,"Esporte","O Tour de France é uma competição de qual esporte?",["Corrida a pé","Ciclismo","Remo","Triatlo"],1),
+Q(2,"Esporte","Em qual cidade brasileira aconteceram os Jogos Olímpicos de 2016?",["São Paulo","Brasília","Rio de Janeiro","Salvador"],2),
+Q(2,"Ciência","Qual é o maior planeta do Sistema Solar?",["Saturno","Júpiter","Netuno","Terra"],1),
+Q(2,"Ciência","Qual planeta é famoso por seus grandes anéis visíveis?",["Marte","Vênus","Saturno","Mercúrio"],2),
+Q(2,"Natureza","Qual gás é um dos principais responsáveis pelo efeito estufa?",["Oxigênio","Dióxido de carbono","Hélio","Argônio"],1),
+Q(2,"Ciência","A camada de ozônio fica principalmente em qual camada da atmosfera?",["Troposfera","Estratosfera","Mesosfera","Exosfera"],1),
+Q(2,"Ciência","Qual é a unidade de força no Sistema Internacional?",["Joule","Watt","Newton","Pascal"],2),
+Q(2,"Ciência","Na tabela periódica, Fe é o símbolo de qual elemento?",["Chumbo","Ferro","Flúor","Fósforo"],1),
+Q(2,"Ciência","Qual valor de pH indica uma solução neutra, a 25 °C?",["0","1","7","14"],2),
+Q(2,"Natureza","Qual destes animais é um marsupial?",["Canguru","Elefante","Lobo","Zebra"],0),
+Q(2,"Natureza","Qual é a maior floresta tropical do mundo?",["Floresta do Congo","Floresta Amazônica","Floresta Boreal","Mata Atlântica"],1),
+Q(2,"Geografia","Qual é a capital de Portugal?",["Porto","Coimbra","Lisboa","Braga"],2),
+Q(2,"Geografia","Qual rio atravessa Paris, na França?",["Reno","Sena","Danúbio","Tâmisa"],1),
+Q(2,"Geografia","O Canal do Panamá liga quais oceanos?",["Atlântico e Pacífico","Atlântico e Índico","Pacífico e Ártico","Índico e Pacífico"],0),
+Q(2,"Geografia","O deserto do Atacama fica principalmente em qual país?",["Peru","Argentina","Chile","Bolívia"],2),
+Q(2,"Geografia","Qual é a capital do Chile?",["Lima","Santiago","Assunção","Montevidéu"],1),
+Q(2,"Geografia","Qual é a moeda oficial do Reino Unido?",["Euro","Dólar","Libra esterlina","Franco"],2),
+Q(2,"Cultura","Qual é o idioma oficial de Angola?",["Francês","Português","Inglês","Espanhol"],1),
+Q(2,"História","Em que ano foi proclamada a República no Brasil?",["1822","1888","1889","1930"],2),
+Q(2,"História","A Era Vargas começou em qual ano?",["1910","1920","1930","1945"],2),
+Q(2,"História","Qual foi a primeira capital do Brasil?",["Rio de Janeiro","Salvador","Recife","São Vicente"],1),
+Q(2,"Natureza","Qual bioma brasileiro é conhecido por árvores baixas e retorcidas e clima com estação seca?",["Cerrado","Pampa","Manguezal","Floresta de araucárias"],0),
+Q(2,"Natureza","Qual grande felino é símbolo do Pantanal?",["Leão","Tigre","Onça-pintada","Leopardo"],2),
+Q(2,"Tecnologia","HTML é uma linguagem de...",["programação de jogos","marcação de páginas web","edição de vídeo","criptografia"],1),
+Q(2,"Tecnologia","Quem é considerado o criador da World Wide Web?",["Bill Gates","Steve Jobs","Tim Berners-Lee","Alan Turing"],2),
+Q(2,"Tecnologia","Qual empresa desenvolve e mantém o sistema Android atualmente?",["Apple","Google","Microsoft","Samsung"],1),
+Q(2,"Tecnologia","A sigla PDF significa...",["Portable Document Format","Public Data File","Printed Document Folder","Portable Digital Form"],0),
+Q(2,"Cinema","Quem dirigiu o filme brasileiro Central do Brasil?",["Fernando Meirelles","Walter Salles","José Padilha","Anna Muylaert"],1),
+Q(2,"Música","Tom Jobim é um dos nomes mais associados a qual gênero musical?",["Sertanejo","Bossa nova","Forró","Samba-enredo"],1),
+Q(2,"Música","Quantas cordas tem um violão comum?",["4","5","6","7"],2),
+Q(2,"Esporte","Quantos jogadores de cada equipe ficam em quadra no vôlei?",["5","6","7","8"],1),
+Q(2,"Esporte","No basquete, quantos pontos vale um lance livre convertido?",["1","2","3","4"],0),
+Q(3,"Geografia","Qual é a capital do Cazaquistão?",["Almaty","Astana","Tashkent","Bishkek"],1),
+Q(3,"Ciência","Na tabela periódica, o símbolo W representa qual elemento?",["Tungstênio","Vanádio","Zinco","Estanho"],0),
+Q(3,"Literatura","Quem escreveu o romance Ulisses, publicado em 1922?",["Virginia Woolf","James Joyce","Franz Kafka","Thomas Mann"],1),
+Q(3,"História","Em que ano caiu o Muro de Berlim?",["1979","1985","1989","1991"],2),
+Q(3,"História","O Tratado de Tordesilhas foi assinado em qual ano?",["1492","1494","1500","1519"],1),
+Q(3,"Geografia","Qual é a capital da Mongólia?",["Ulaanbaatar","Astana","Katmandu","Thimphu"],0),
+Q(3,"Geografia","Qual é o rio mais longo da Ásia?",["Mekong","Ganges","Yangtzé","Rio Amarelo"],2),
+Q(3,"Geografia","Qual é o menor país do mundo em área?",["Mônaco","Vaticano","Malta","Liechtenstein"],1),
+Q(3,"Ciência","A velocidade do som no ar, a 20 °C, é de aproximadamente...",["123 m/s","243 m/s","343 m/s","543 m/s"],2),
+Q(3,"Ciência","Qual organela celular é a principal responsável pela produção de ATP?",["Ribossomo","Mitocôndria","Lisossomo","Complexo de Golgi"],1),
+Q(3,"Ciência","Quantas moléculas de DNA cromossômico há, em geral, no núcleo de uma célula humana somática?",["23","44","46","92"],2),
+Q(3,"Saúde","Qual é o menor osso do corpo humano?",["Martelo","Bigorna","Estribo","Fíbula"],2),
+Q(3,"Geografia","Qual é a capital da Islândia?",["Oslo","Reykjavík","Helsinque","Tallinn"],1),
+Q(3,"Geografia","Qual é a moeda oficial da Suíça?",["Euro","Franco suíço","Coroa","Libra"],1),
+Q(3,"Geografia","O Monte Kilimanjaro fica em qual país?",["Quênia","Etiópia","Tanzânia","Uganda"],2),
+Q(3,"Geografia","O deserto de Gobi se estende principalmente por quais países?",["Mongólia e China","Índia e Paquistão","Irã e Iraque","Cazaquistão e Rússia"],0),
+Q(3,"Geografia","O Lago Baikal, o mais profundo do mundo, fica em qual país?",["Canadá","Rússia","Mongólia","Finlândia"],1),
+Q(3,"Ciência","Qual é a estrela mais próxima do Sol?",["Sirius","Alfa Centauri A","Proxima Centauri","Barnard"],2),
+Q(3,"Ciência","Qual planeta gira em sentido retrógrado em relação à maioria dos planetas?",["Mercúrio","Vênus","Marte","Júpiter"],1),
+Q(3,"Ciência","Titã é uma lua de qual planeta?",["Júpiter","Saturno","Urano","Netuno"],1),
+Q(3,"Ciência","Além do mercúrio, qual elemento é líquido em temperatura ambiente?",["Chumbo","Bromo","Iodo","Enxofre"],1),
+Q(3,"Ciência","Uma solução ácida tem pH...",["maior que 7","igual a 7","menor que 7","sempre igual a 0"],2),
+Q(3,"Literatura","Quem escreveu Crime e Castigo?",["Liev Tolstói","Fiódor Dostoiévski","Anton Tchekhov","Ivan Turguêniev"],1),
+Q(3,"Arte","Quem pintou Guernica?",["Salvador Dalí","Joan Miró","Pablo Picasso","Henri Matisse"],2),
+Q(3,"Música","Quem compôs As Quatro Estações?",["Vivaldi","Handel","Mozart","Haydn"],0),
+Q(3,"História","A atual Constituição brasileira foi promulgada em qual ano?",["1967","1985","1988","1994"],2),
+Q(3,"Geografia","Boa Vista é a capital de qual estado brasileiro?",["Amapá","Rondônia","Roraima","Acre"],2),
+Q(3,"Geografia","O rio São Francisco nasce em qual estado?",["Bahia","Minas Gerais","Pernambuco","Goiás"],1),
+Q(3,"Natureza","Qual bioma é encontrado exclusivamente no Brasil?",["Cerrado","Caatinga","Pantanal","Pampa"],1),
+Q(3,"Natureza","Qual é o maior roedor do mundo?",["Castor","Porco-espinho","Capivara","Marmota"],2),
+Q(3,"Esporte","Em qual cidade aconteceram os Jogos Olímpicos de 2024?",["Tóquio","Paris","Londres","Los Angeles"],1),
+Q(3,"Esporte","Qual seleção venceu a Copa do Mundo de futebol de 2022?",["França","Croácia","Argentina","Marrocos"],2),
+Q(3,"Esporte","Usain Bolt, recordista dos 100 metros rasos, nasceu em qual país?",["Estados Unidos","Jamaica","Canadá","Bahamas"],1),
+Q(3,"Esporte","O torneio de tênis de Roland Garros acontece em qual cidade?",["Londres","Madri","Paris","Roma"],2),
+Q(3,"Tecnologia","Na internet, a sigla IP significa...",["Internet Protocol","Internal Program","Instant Page","Integrated Processor"],0),
+Q(3,"Tecnologia","Quem criou a linguagem de programação Python?",["James Gosling","Guido van Rossum","Bjarne Stroustrup","Dennis Ritchie"],1),
+Q(3,"História","Qual foi o primeiro satélite artificial lançado ao espaço?",["Explorer 1","Sputnik 1","Telstar 1","Vostok 1"],1),
+Q(3,"História","Qual missão levou os primeiros seres humanos à Lua?",["Apollo 8","Apollo 10","Apollo 11","Apollo 13"],2),
+Q(3,"Ciência","A sigla ISS, da estação espacial, significa em inglês...",["International Space Station","Interplanetary Solar System","Internal Space Service","International Satellite System"],0),
+Q(3,"Cinema","Quem dirigiu o filme sul-coreano Parasita?",["Park Chan-wook","Bong Joon-ho","Kim Ki-duk","Lee Chang-dong"],1),
+Q(3,"Música","Quem compôs a ópera Carmen?",["Giuseppe Verdi","Georges Bizet","Richard Wagner","Giacomo Puccini"],1),
+Q(3,"Literatura","Quem escreveu Cem Anos de Solidão?",["Mario Vargas Llosa","Jorge Luis Borges","Gabriel García Márquez","Pablo Neruda"],2),
+Q(3,"História","A Revolução Francesa começou em qual ano?",["1689","1789","1848","1917"],1),
+Q(3,"História","Em que ano é tradicionalmente datada a queda do Império Romano do Ocidente?",["395","476","800","1453"],1),
+Q(3,"Geografia","Qual é a capital da Etiópia?",["Nairóbi","Adis Abeba","Cartum","Mogadíscio"],1),
+Q(3,"Geografia","Qual é a moeda oficial da Coreia do Sul?",["Iene","Yuan","Won","Dong"],2),
+Q(3,"Geografia","As Ilhas Galápagos pertencem a qual país?",["Peru","Colômbia","Equador","Chile"],2),
+Q(3,"Geografia","O Estreito de Gibraltar separa a Espanha de qual país?",["Argélia","Marrocos","Tunísia","Portugal"],1),
+Q(3,"Ciência","Qual é o elemento químico mais abundante no Universo?",["Oxigênio","Carbono","Hidrogênio","Hélio"],2),
+Q(3,"Ciência","Qual é a unidade de resistência elétrica no Sistema Internacional?",["Volt","Ampère","Ohm","Watt"],2)
+];
+
+const money=v=>"R$ "+v.toLocaleString("pt-BR");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const storage={get(){try{return JSON.parse(localStorage.getItem("rumoAoMilhaoRecord")||"null")}catch(e){return null}},set(v){try{localStorage.setItem("rumoAoMilhaoRecord",JSON.stringify(v))}catch(e){}}};
+let soundOn=true,audioCtx=null;
+function beep(freq,dur=.14,type="sine",vol=.08,delay=0){if(!soundOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+dur)}catch(e){}}
+const sounds={click:()=>beep(620,.07,"triangle",.05),correct:()=>{[523,659,784,1046].forEach((f,i)=>beep(f,.18,"triangle",.09,i*.1))},wrong:()=>{[220,185,147].forEach((f,i)=>beep(f,.24,"sawtooth",.06,i*.14))},lifeline:()=>{[440,660].forEach((f,i)=>beep(f,.14,"sine",.07,i*.09))},win:()=>{[523,659,784,1046,1318].forEach((f,i)=>beep(f,.28,"triangle",.1,i*.13))}};
+
+const state={playing:false,level:0,correct:0,questions:[],usedIds:new Set(),current:null,options:[],pending:null,locked:false,timeLeft:30,timerId:null,lifelines:{fifty:false,audience:false,friend:false,swap:false},finalPrize:0,endedReason:"",testFast:false};
+function show(id){["homeScreen","gameScreen","resultScreen"].forEach(s=>$(s).classList.toggle("active",s===id))}
+function recordText(){const r=storage.get();return r?`🏅 Recorde: <b>${money(r.prize)}</b> • ${r.correct} acertos`:"Ainda sem recorde. Que tal fazer história?"}
+function renderRecord(){$("recordHome").innerHTML=recordText();$("recordResult").innerHTML=recordText()}
+function pickQuestions(){const chosen=[];for(let d=1;d<=3;d++){chosen.push(...shuffle(QUESTIONS.filter(q=>q.d===d)).slice(0,5))}return chosen}
+function startGame(){stopTimer();state.playing=true;state.level=0;state.correct=0;state.questions=pickQuestions();state.usedIds=new Set(state.questions.map(q=>QUESTIONS.indexOf(q)));state.lifelines={fifty:false,audience:false,friend:false,swap:false};state.finalPrize=0;state.endedReason="";show("gameScreen");loadQuestion();sounds.click()}
+function accumulated(){return state.level===0?0:PRIZES[state.level-1]}
+function safetyPrize(){if(state.level>=10)return PRIZES[9];if(state.level>=5)return PRIZES[4];return 0}
+function loadQuestion(){state.current=state.questions[state.level];state.pending=null;state.locked=false;state.options=shuffle(state.current.o.map((text,i)=>({text,correct:i===state.current.a,eliminated:false})));$("helpPanel").className="help-panel";$("helpPanel").innerHTML="";render();startTimer()}
+function render(){
+ $("questionNumber").textContent=(state.level+1)+" de 15";
+ $("currentPrize").textContent=money(PRIZES[state.level]);
+ $("category").textContent="📚 "+state.current.c;
+ $("difficulty").textContent=state.current.d===1?"🟢 Nível fácil":state.current.d===2?"🟡 Nível médio":"🔴 Nível difícil";
+ $("accumulated").textContent="Acumulado: "+money(accumulated());
+ $("question").textContent=state.current.t;
+ const ladder=$("ladder");ladder.innerHTML="";
+ PRIZES.forEach((p,i)=>{const d=document.createElement("div");d.className="rung"+((i===4||i===9)?" safe":"")+(i<state.level?" done":"")+(i===state.level?" current":"");d.innerHTML=`<span>${i+1}${i===4||i===9?" 🛟":""}</span><b>${money(p)}</b>`;ladder.appendChild(d);if(i===state.level&&d.scrollIntoView)d.scrollIntoView({block:"nearest",inline:"center"})});
+ const box=$("answers");box.innerHTML="";
+ state.options.forEach((op,i)=>{const b=document.createElement("button");b.className="answer"+(op.eliminated?" eliminated":"");b.disabled=op.eliminated||state.locked;b.dataset.index=i;const letter=document.createElement("span");letter.className="letter";letter.textContent=LETTERS[i];const label=document.createElement("span");label.textContent=op.text;b.appendChild(letter);b.appendChild(label);b.addEventListener("click",()=>chooseAnswer(i));box.appendChild(b)});
+ [["fiftyBtn","fifty"],["audienceBtn","audience"],["friendBtn","friend"],["swapBtn","swap"]].forEach(([id,key])=>{$(id).disabled=state.lifelines[key]||state.locked;$(id).classList.toggle("used",state.lifelines[key])});
+ $("stopBtn").disabled=state.locked||state.level===0;
+ $("stopBtn").textContent=state.level===0?"Parar e levar o prêmio":`Parar e levar ${money(accumulated())}`;
+ updateTimer();
+}
+function startTimer(){stopTimer();state.timeLeft=30;updateTimer();state.timerId=setInterval(()=>tick(.1),100)}
+function stopTimer(){if(state.timerId){clearInterval(state.timerId);state.timerId=null}}
+function tick(seconds){if(!state.playing||state.locked)return;state.timeLeft=Math.max(0,state.timeLeft-seconds);updateTimer();if(state.timeLeft<=0)timeOut()}
+function updateTimer(){const t=Math.ceil(state.timeLeft);$("timer").textContent=t;$("timer").classList.toggle("low",t<=5&&state.playing);$("timerFill").style.width=(state.timeLeft/30*100)+"%"}
+function chooseAnswer(i){if(!state.playing||state.locked||state.options[i].eliminated)return;state.pending=i;sounds.click();[...$("answers").children].forEach((b,j)=>b.classList.toggle("selected",j===i));$("confirmText").textContent=`Você escolheu a alternativa ${LETTERS[i]}: “${state.options[i].text}”, valendo ${money(PRIZES[state.level])}.`; $("confirmModal").classList.add("show")}
+function cancelConfirm(){state.pending=null;$("confirmModal").classList.remove("show");[...$("answers").children].forEach(b=>b.classList.remove("selected"))}
+function confirmAnswer(){if(state.pending===null||state.locked)return;const i=state.pending;$("confirmModal").classList.remove("show");state.locked=true;stopTimer();const buttons=[...$("answers").children];state.options.forEach((op,j)=>{buttons[j].disabled=true;if(op.correct)buttons[j].classList.add("correct")});
+ if(state.options[i].correct){state.correct++;sounds.correct();setTimeout(()=>{if(state.level===14){endGame(PRIZES[14],"win")}else{state.level++;loadQuestion()}},state.testFast?0:1350)}
+ else{buttons[i].classList.add("wrong");sounds.wrong();setTimeout(()=>endGame(safetyPrize(),"wrong"),state.testFast?0:1600)}
+ renderLifelineState()}
+function renderLifelineState(){[["fiftyBtn","fifty"],["audienceBtn","audience"],["friendBtn","friend"],["swapBtn","swap"]].forEach(([id,key])=>{$(id).disabled=true;$(id).classList.toggle("used",state.lifelines[key])});$("stopBtn").disabled=true}
+function timeOut(){if(state.locked)return;state.locked=true;stopTimer();$("confirmModal").classList.remove("show");const buttons=[...$("answers").children];state.options.forEach((op,j)=>{buttons[j].disabled=true;if(op.correct)buttons[j].classList.add("correct")});sounds.wrong();$("helpPanel").className="help-panel show";$("helpPanel").innerHTML="⏰ <b>Tempo esgotado!</b> A resposta correta está destacada em verde.";setTimeout(()=>endGame(safetyPrize(),"timeout"),state.testFast?0:1600)}
+function stopGame(){if(!state.playing||state.locked||state.level===0)return;stopTimer();endGame(accumulated(),"stop")}
+function useFifty(){if(!canUse("fifty"))return;state.lifelines.fifty=true;const wrong=shuffle(state.options.map((o,i)=>i).filter(i=>!state.options[i].correct&&!state.options[i].eliminated));wrong.slice(0,2).forEach(i=>state.options[i].eliminated=true);sounds.lifeline();render()}
+function canUse(key){return state.playing&&!state.locked&&!state.lifelines[key]}
+function useAudience(){if(!canUse("audience"))return;state.lifelines.audience=true;sounds.lifeline();const active=state.options.map((o,i)=>i).filter(i=>!state.options[i].eliminated);const correct=state.options.findIndex(o=>o.correct);const base=state.current.d===1?58+Math.random()*25:state.current.d===2?45+Math.random()*25:34+Math.random()*26;let remaining=100-Math.round(base);const pct=[0,0,0,0];pct[correct]=Math.round(base);const others=active.filter(i=>i!==correct);others.forEach((idx,pos)=>{if(pos===others.length-1)pct[idx]=remaining;else{const v=Math.floor(Math.random()*(remaining+1));pct[idx]=v;remaining-=v}});
+ $("helpPanel").className="help-panel show";$("helpPanel").innerHTML="<b>🎓 Ajuda dos universitários</b>"+pct.map((p,i)=>`<div class="audience-row"><b>${LETTERS[i]}</b><div class="bar"><i style="width:${p}%"></i></div><span>${p}%</span></div>`).join("");renderLifelinesOnly()}
+function useFriend(){if(!canUse("friend"))return;state.lifelines.friend=true;sounds.lifeline();const active=state.options.map((o,i)=>i).filter(i=>!state.options[i].eliminated);const correct=state.options.findIndex(o=>o.correct);const chance=state.current.d===1?.85:state.current.d===2?.68:.52;const pick=Math.random()<chance?correct:active[Math.floor(Math.random()*active.length)];const confidence=pick===correct?"Estou bem confiante nessa!":"Não tenho total certeza, mas eu iria nessa.";$("helpPanel").className="help-panel show";$("helpPanel").innerHTML=`<b>📞 Seu amigo atendeu:</b><br>“Eu marcaria a alternativa <b>${LETTERS[pick]} — ${state.options[pick].text}</b>. ${confidence}”`;renderLifelinesOnly()}
+function useSwap(){if(!canUse("swap"))return;const pool=QUESTIONS.filter(q=>q.d===state.current.d&&!state.usedIds.has(QUESTIONS.indexOf(q)));if(!pool.length)return;state.lifelines.swap=true;const next=pool[Math.floor(Math.random()*pool.length)];state.questions[state.level]=next;state.usedIds.add(QUESTIONS.indexOf(next));sounds.lifeline();loadQuestion()}
+function renderLifelinesOnly(){[["fiftyBtn","fifty"],["audienceBtn","audience"],["friendBtn","friend"],["swapBtn","swap"]].forEach(([id,key])=>{$(id).disabled=state.lifelines[key]||state.locked;$(id).classList.toggle("used",state.lifelines[key])})}
+function endGame(prize,reason){state.playing=false;state.finalPrize=prize;state.endedReason=reason;stopTimer();const old=storage.get();if(!old||prize>old.prize||(prize===old.prize&&state.correct>old.correct))storage.set({prize,correct:state.correct});
+ const titles={win:["🏆","VOCÊ GANHOU O MILHÃO!","Quinze respostas certas. Que atuação de campeão!"],stop:["💰","Você parou na hora certa!","Estratégia também é inteligência: prêmio garantido."],wrong:["😬","Não foi dessa vez...","A resposta errada derrubou seu prêmio para o patamar de segurança."],timeout:["⏰","O tempo acabou!","Você ficou com o valor do patamar de segurança."]};
+ const [emoji,title,text]=titles[reason]||titles.wrong;$("resultEmoji").textContent=emoji;$("resultTitle").textContent=title;$("resultText").textContent=text;$("finalPrize").textContent=money(prize);$("statCorrect").textContent=state.correct;$("statQuestion").textContent=Math.min(15,state.level+1);$("statLifelines").textContent=Object.values(state.lifelines).filter(Boolean).length;renderRecord();show("resultScreen");if(reason==="win")sounds.win()}
+async function shareResult(){const text=`🏆 Joguei Rumo ao Milhão: Quiz e levei ${money(state.finalPrize)} virtuais, com ${state.correct} acertos! Será que você consegue chegar ao milhão?`;try{if(navigator.share){await navigator.share({title:"Rumo ao Milhão: Quiz",text,url:location.href});return}throw new Error("sem compartilhamento")}catch(e){try{await navigator.clipboard.writeText(text+" "+location.href);alert("Resultado copiado! É só colar onde quiser compartilhar.")}catch(_){window.open("https://wa.me/?text="+encodeURIComponent(text+" "+location.href),"_blank")}}}
+$("startBtn").addEventListener("click",startGame);$("againBtn").addEventListener("click",startGame);$("homeBtn").addEventListener("click",()=>{renderRecord();show("homeScreen")});$("shareBtn").addEventListener("click",shareResult);$("stopBtn").addEventListener("click",stopGame);$("fiftyBtn").addEventListener("click",useFifty);$("audienceBtn").addEventListener("click",useAudience);$("friendBtn").addEventListener("click",useFriend);$("swapBtn").addEventListener("click",useSwap);$("confirmYes").addEventListener("click",confirmAnswer);$("confirmNo").addEventListener("click",cancelConfirm);
+$("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊":"🔇";if(soundOn)sounds.click()});
+renderRecord();
+window.__QUIZ_TEST__={state,QUESTIONS,PRIZES,startGame,chooseAnswer,confirmAnswer,cancelConfirm,useFifty,useAudience,useFriend,useSwap,stopGame,tick,endGame};
+</script>
+</body>
+</html>
